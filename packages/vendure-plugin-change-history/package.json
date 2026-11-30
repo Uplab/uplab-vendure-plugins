@@ -82,7 +82,7 @@
     "@nestjs/graphql": "^14.1.0",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
-    "@types/react": "19.3.0",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@vendure/core": "3.8.0",
     "@vendure/dashboard": "3.8.0",
