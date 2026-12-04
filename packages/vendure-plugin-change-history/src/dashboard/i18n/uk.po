@@ -549,6 +549,51 @@ msgctxt "change-history"
 msgid "Clear the period"
 msgstr "Скинути період"
 
+#: src/dashboard/routes/change-history-list.tsx
+msgctxt "change-history"
+msgid "Select a period"
+msgstr "Виберіть період"
+
+#: src/dashboard/routes/change-history-list.tsx
+msgctxt "change-history"
+msgid "Today"
+msgstr "Сьогодні"
+
+#: src/dashboard/routes/change-history-list.tsx
+msgctxt "change-history"
+msgid "Yesterday"
+msgstr "Вчора"
+
+#: src/dashboard/routes/change-history-list.tsx
+msgctxt "change-history"
+msgid "Last 7 days"
+msgstr "Останні 7 днів"
+
+#: src/dashboard/routes/change-history-list.tsx
+msgctxt "change-history"
+msgid "This week"
+msgstr "Цей тиждень"
+
+#: src/dashboard/routes/change-history-list.tsx
+msgctxt "change-history"
+msgid "Last 30 days"
+msgstr "Останні 30 днів"
+
+#: src/dashboard/routes/change-history-list.tsx
+msgctxt "change-history"
+msgid "Month to date"
+msgstr "З початку місяця"
+
+#: src/dashboard/routes/change-history-list.tsx
+msgctxt "change-history"
+msgid "This month"
+msgstr "Цей місяць"
+
+#: src/dashboard/routes/change-history-list.tsx
+msgctxt "change-history"
+msgid "Last month"
+msgstr "Минулий місяць"
+
 #: src/dashboard/components/timeline.tsx
 msgctxt "change-history"
 msgid "collapse"

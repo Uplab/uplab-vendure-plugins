@@ -3,7 +3,6 @@ import {
   api,
   Button,
   DashboardRouteDefinition,
-  DateRangePicker,
   FullWidthPageBlock,
   Label,
   Page,
@@ -16,8 +15,9 @@ import {
   useLocalFormat,
   useNavigate,
   useQueryClient,
-  type DefinedDateRange,
 } from '@vendure/dashboard';
+import { DateRangePicker } from '@vendure-io/ui/components/molecules/date-range-picker';
+import { endOfMonth, endOfWeek, format, parse, startOfMonth, startOfWeek, subDays, subMonths } from 'date-fns';
 import { X } from 'lucide-react';
 import { useEffect, useMemo, useState, type MouseEvent, type ReactNode } from 'react';
 import { ActorName, actorOf } from '../components/actor';
@@ -116,6 +116,54 @@ const ROW_FIELDS = [
   'entityDeleted',
   'parentDeleted',
 ] as const;
+
+/** The period picker works in calendar days. */
+const DAY = 'yyyy-MM-dd';
+const days = (from: Date, to: Date) => ({ from: format(from, DAY), to: format(to, DAY) });
+
+/**
+ * The presets of core's own period picker. Its wrapper needs a period to show, so with none it failed; the page
+ * uses the picker the wrapper is built on, which shows a prompt instead.
+ */
+const PERIOD_PRESETS = [
+  { id: 'today', label: <Trans context="change-history">Today</Trans>, value: () => days(new Date(), new Date()) },
+  {
+    id: 'yesterday',
+    label: <Trans context="change-history">Yesterday</Trans>,
+    value: () => days(subDays(new Date(), 1), subDays(new Date(), 1)),
+  },
+  {
+    id: 'last-7-days',
+    label: <Trans context="change-history">Last 7 days</Trans>,
+    value: () => days(subDays(new Date(), 6), new Date()),
+  },
+  {
+    id: 'this-week',
+    label: <Trans context="change-history">This week</Trans>,
+    value: () => days(startOfWeek(new Date(), { weekStartsOn: 1 }), endOfWeek(new Date(), { weekStartsOn: 1 })),
+  },
+  {
+    id: 'last-30-days',
+    label: <Trans context="change-history">Last 30 days</Trans>,
+    value: () => days(subDays(new Date(), 29), new Date()),
+  },
+  {
+    id: 'month-to-date',
+    label: <Trans context="change-history">Month to date</Trans>,
+    value: () => days(startOfMonth(new Date()), new Date()),
+  },
+  {
+    id: 'this-month',
+    label: <Trans context="change-history">This month</Trans>,
+    value: () => days(startOfMonth(new Date()), endOfMonth(new Date())),
+  },
+  {
+    id: 'last-month',
+    label: <Trans context="change-history">Last month</Trans>,
+    // Core's preset goes 30 days back, which on the 31st lands in this month: here it is the month before.
+    value: () => days(startOfMonth(subMonths(new Date(), 1)), endOfMonth(subMonths(new Date(), 1))),
+  },
+];
 
 const SORTED = (a: { label: string }, b: { label: string }) => a.label.localeCompare(b.label);
 
@@ -296,12 +344,9 @@ function ChangeHistoryListPage({ route }: { route: Route }) {
     // A retry gives the filters new loaders: the faceted filter asks each one once.
   }, [queryClient, labels, t, optionsAttempt]);
 
-  const period: DefinedDateRange | undefined = useMemo(
-    () => (state.from && state.to ? { from: new Date(state.from), to: new Date(state.to) } : undefined),
-    [state.from, state.to],
-  );
-  // The picker needs a range to show; without one it shows its own «select a date range» prompt.
-  const emptyRange = useMemo(() => ({}) as DefinedDateRange, []);
+  // No period: the picker shows its prompt.
+  const period = state.from && state.to ? days(new Date(state.from), new Date(state.to)) : undefined;
+  const pickDay = (day: string) => parse(day, DAY, new Date());
 
   const { page, perPage, filters: columnFilters } = parseListSearch(search);
   const feedQuery = useFeedQueryState(queryClient);
@@ -355,8 +400,15 @@ function ChangeHistoryListPage({ route }: { route: Route }) {
           <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">
             <div className="flex items-center gap-1">
               <DateRangePicker
-                dateRange={period ?? emptyRange}
-                onDateRangeChange={(range) => setFilters(periodBounds(range.from, range.to))}
+                className="w-[280px]"
+                value={period}
+                onValueChange={(next) =>
+                  next?.from && setFilters(periodBounds(pickDay(next.from), pickDay(next.to ?? next.from)))
+                }
+                presets={PERIOD_PRESETS}
+                clearable={false}
+                placeholder={t({ message: 'Select a period', context: 'change-history' })}
+                calendarProps={{ numberOfMonths: 2, showOutsideDays: false }}
               />
               {period && (
                 <Button
