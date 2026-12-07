@@ -42,13 +42,13 @@ importers:
         specifier: ^10.1.8
         version: 10.1.9(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))
       globals:
-        specifier: ^17.13.0
+        specifier: ^17.14.0
         version: 17.14.0
       knip:
-        specifier: ^6.43.0
+        specifier: ^6.49.0
         version: 6.49.0
       prettier:
-        specifier: ^3.9.6
+        specifier: ^3.10.1
         version: 3.10.1
       publint:
         specifier: ^0.3.24
