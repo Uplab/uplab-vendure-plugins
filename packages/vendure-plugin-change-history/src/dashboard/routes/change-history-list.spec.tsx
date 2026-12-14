@@ -113,22 +113,13 @@ vi.mock('@vendure/dashboard', async () => {
         onChange={(event) => onCheckedChange(event.target.checked)}
       />
     ),
-    DateRangePicker: ({
-      dateRange,
-      onDateRangeChange,
-    }: {
-      dateRange: { from?: Date; to?: Date };
-      onDateRangeChange: (range: { from: Date; to: Date }) => void;
-    }) => (
-      <button
-        type="button"
-        data-from={dateRange.from?.toISOString() ?? ''}
-        data-to={dateRange.to?.toISOString() ?? ''}
-        onClick={() => onDateRangeChange({ from: new Date(2026, 9, 1), to: new Date(2026, 9, 3) })}
-      >
-        pick a period
-      </button>
-    ),
+    // Core's wrapper as of 3.8: it formats both dates, so a page that gives it no period fails.
+    DateRangePicker: ({ dateRange }: { dateRange: { from?: Date; to?: Date } }) => {
+      if (!dateRange.from || !dateRange.to) {
+        throw new RangeError('Invalid time value');
+      }
+      return null;
+    },
     Dialog: ({
       open,
       onOpenChange,
@@ -201,6 +192,32 @@ vi.mock('@lingui/react/macro', async () => {
   return { ...base, useLingui: () => lingui };
 });
 vi.mock('@lingui/react', () => import('../testing/lingui-mock'));
+/** The picker core's wrapper is built on: calendar days in and out, its prompt when there is no period. */
+vi.mock('@vendure-io/ui/components/molecules/date-range-picker', () => ({
+  DateRangePicker: ({
+    value,
+    onValueChange,
+    presets,
+    placeholder,
+  }: {
+    value?: { from?: string; to?: string };
+    onValueChange: (value: { from?: string; to?: string } | undefined) => void;
+    presets: Array<{ id: string; label: ReactNode; value: () => { from?: string; to?: string } }>;
+    placeholder: ReactNode;
+  }) => (
+    <div>
+      <output>{value?.from ? `${value.from} – ${value.to}` : placeholder}</output>
+      <button type="button" onClick={() => onValueChange({ from: '2026-10-01', to: '2026-10-03' })}>
+        pick a period
+      </button>
+      {presets.map((preset) => (
+        <button key={preset.id} type="button" onClick={() => onValueChange(preset.value())}>
+          {preset.label}
+        </button>
+      ))}
+    </div>
+  ),
+}));
 
 const REGISTRY_KEY = Symbol.for('@uplab/vendure-plugin-change-history/registry');
 
@@ -546,13 +563,11 @@ describe('ChangeHistoryListPage', () => {
 
   describe('the URL', () => {
     it('reads the switches, the period and the open entry from the URL', () => {
-      feed({ collapse: 'false', hideSystem: 'true', from: '2026-10-01T00:00:00.000Z', to: '2026-10-03T23:59:59.999Z' });
+      feed({ collapse: 'false', hideSystem: 'true', ...periodBounds(new Date(2026, 9, 1), new Date(2026, 9, 3)) });
       const [collapse, hideSystem] = screen.getAllByRole('switch') as HTMLInputElement[];
       expect(collapse.checked).toBe(false);
       expect(hideSystem.checked).toBe(true);
-      const picker = screen.getByRole('button', { name: 'pick a period' });
-      expect(picker.getAttribute('data-from')).toBe('2026-10-01T00:00:00.000Z');
-      expect(picker.getAttribute('data-to')).toBe('2026-10-03T23:59:59.999Z');
+      expect(screen.getByRole('status').textContent).toBe('2026-10-01 – 2026-10-03');
     });
 
     it('collapses bulk operations and shows system changes by default, with no period', () => {
@@ -560,7 +575,7 @@ describe('ChangeHistoryListPage', () => {
       const [collapse, hideSystem] = screen.getAllByRole('switch') as HTMLInputElement[];
       expect(collapse.checked).toBe(true);
       expect(hideSystem.checked).toBe(false);
-      expect(screen.getByRole('button', { name: 'pick a period' }).getAttribute('data-from')).toBe('');
+      expect(screen.getByRole('status').textContent).toBe('Виберіть період');
       expect(screen.queryByRole('button', { name: 'Скинути період' })).toBeNull();
     });
 
@@ -580,9 +595,45 @@ describe('ChangeHistoryListPage', () => {
       const period = periodBounds(new Date(2026, 9, 1), new Date(2026, 9, 3));
       expect(url()).toEqual(period);
 
+      expect(screen.getByRole('status').textContent).toBe('2026-10-01 – 2026-10-03');
+
       fireEvent.click(screen.getByRole('button', { name: 'Скинути період' }));
       expect(url()).toEqual({});
       expect(screen.queryByRole('button', { name: 'Скинути період' })).toBeNull();
+      expect(screen.getByRole('status').textContent).toBe('Виберіть період');
+    });
+
+    it('offers core’s presets; the last month is the calendar month before', () => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date(2026, 2, 31, 12));
+      try {
+        feed({ page: 3 });
+        expect(
+          screen
+            .getAllByRole('button')
+            .map((button) => button.textContent)
+            .filter((text) => text !== 'pick a period'),
+        ).toEqual(
+          expect.arrayContaining([
+            'Сьогодні',
+            'Вчора',
+            'Останні 7 днів',
+            'Цей тиждень',
+            'Останні 30 днів',
+            'З початку місяця',
+            'Цей місяць',
+            'Минулий місяць',
+          ]),
+        );
+        fireEvent.click(screen.getByRole('button', { name: 'Вчора' }));
+        expect(url()).toEqual(periodBounds(new Date(2026, 2, 30), new Date(2026, 2, 30)));
+        fireEvent.click(screen.getByRole('button', { name: 'Цей тиждень' }));
+        expect(url()).toEqual(periodBounds(new Date(2026, 2, 30), new Date(2026, 3, 5)));
+        fireEvent.click(screen.getByRole('button', { name: 'Минулий місяць' }));
+        expect(url()).toEqual(periodBounds(new Date(2026, 1, 1), new Date(2026, 1, 28)));
+      } finally {
+        vi.useRealTimers();
+      }
     });
 
     it('opens on the page, the page size, the sort and the filters of the URL', () => {

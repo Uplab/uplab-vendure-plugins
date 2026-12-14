@@ -16,6 +16,8 @@ vi.mock('@vendure/dashboard', async () => ({
 }));
 vi.mock('@lingui/react/macro', () => import('./testing/lingui-mock'));
 vi.mock('@lingui/react', () => import('./testing/lingui-mock'));
+// Ships TSX sources, which only the host's dashboard build compiles.
+vi.mock('@vendure-io/ui/components/molecules/date-range-picker', () => ({ DateRangePicker: () => null }));
 
 beforeEach(() => setLocale('uk'));
 afterEach(() => {

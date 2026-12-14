@@ -366,6 +366,8 @@ object) instead.
 
 Everything needs the **ReadChangeHistory** permission, and each page shows only the entries the user may read
 (see [Permissions and channels](#permissions-and-channels)). The dashboard is in English and Ukrainian.
+The dashboard extension needs Vendure 3.8 or later (`@vendure/dashboard` ^3.8, with its `@vendure-io/ui` and
+`date-fns`); the server plugin runs on 3.7 too.
 
 - **Feed** — **System → Change history** (`/change-history`). One row per change: time, who, type, object
   (a link to it, «deleted» when it is gone; for a run, its subject or label), action and what changed. Search by
