@@ -24,7 +24,7 @@ importers:
         specifier: ^1.16.20
         version: 1.16.30(@swc/helpers@0.5.24)
       '@types/node':
-        specifier: ^22.20.1
+        specifier: ^22.20.7
         version: 22.20.7
       '@vendure/core':
         specifier: 3.8.0
@@ -39,13 +39,13 @@ importers:
         specifier: ^9.39.1
         version: 9.39.5(jiti@2.7.0)(supports-color@7.2.0)
       eslint-config-prettier:
-        specifier: ^10.1.8
-        version: 10.1.9(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))
+        specifier: ^10.2.0
+        version: 10.2.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))
       globals:
         specifier: ^17.14.0
         version: 17.15.0
       knip:
-        specifier: ^6.49.0
+        specifier: ^6.52.0
         version: 6.52.0
       prettier:
         specifier: ^3.10.1
@@ -66,7 +66,7 @@ importers:
         specifier: ^5.8.3
         version: 5.9.3
       typescript-eslint:
-        specifier: ^8.72.0
+        specifier: ^8.74.0
         version: 8.74.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3)
       unplugin-swc:
         specifier: ^1.6.0
@@ -109,14 +109,14 @@ importers:
         specifier: ^14.1.0
         version: 14.2.2(@nestjs/common@12.6.3(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@7.2.0))(@nestjs/core@12.6.3)(graphql@16.15.0)(reflect-metadata@0.2.2)(typescript@5.9.3)
       '@types/node':
-        specifier: ^22.20.1
+        specifier: ^22.20.7
         version: 22.20.7
       currency-codes:
         specifier: ^2.2.0
         version: 2.2.0
       graphql-tag:
-        specifier: 2.12.7
-        version: 2.12.7(graphql@16.15.0)
+        specifier: 2.13.0
+        version: 2.13.0(graphql@16.15.0)
       pg:
         specifier: ^8.23.1
         version: 8.23.1
@@ -137,7 +137,7 @@ importers:
     dependencies:
       graphql-tag:
         specifier: ^2.12.6
-        version: 2.12.7(graphql@16.15.0)
+        version: 2.13.0(graphql@16.15.0)
     devDependencies:
       '@lingui/react':
         specifier: ^5.9.5
@@ -216,7 +216,7 @@ importers:
         version: 2.2.0
       graphql-tag:
         specifier: ^2.12.6
-        version: 2.12.7(graphql@16.15.0)
+        version: 2.13.0(graphql@16.15.0)
     devDependencies:
       '@lingui/react':
         specifier: ^5.9.5
@@ -289,7 +289,7 @@ importers:
     dependencies:
       graphql-tag:
         specifier: ^2.12.6
-        version: 2.12.7(graphql@16.15.0)
+        version: 2.13.0(graphql@16.15.0)
     devDependencies:
       '@nestjs/common':
         specifier: ^12.2.0
@@ -350,7 +350,7 @@ importers:
     dependencies:
       graphql-tag:
         specifier: ^2.12.6
-        version: 2.12.7(graphql@16.15.0)
+        version: 2.13.0(graphql@16.15.0)
     devDependencies:
       '@lingui/react':
         specifier: ^5.9.5
@@ -365,7 +365,7 @@ importers:
         specifier: ^14.1.0
         version: 14.2.2(@nestjs/common@12.6.3(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@7.2.0))(@nestjs/core@12.6.3)(graphql@16.15.0)(reflect-metadata@0.2.2)(typescript@5.9.3)
       '@tanstack/react-query':
-        specifier: ^5.105.0
+        specifier: ^5.108.5
         version: 5.108.5(@types/react@19.3.3)(react@19.3.1)
       '@testing-library/dom':
         specifier: ^10.4.2
@@ -455,6 +455,7 @@ packages:
   '@apollo/server@5.5.4':
     resolution: {integrity: sha512-TeFZc4+uxcHA4h+xEl1TSJkY8VzJx9LARy3awoF1cjmNcUdfT6mCwssJ89uVbmulFdtnTxbCOz3L361P0ENaAQ==}
     engines: {node: '>=20'}
+    deprecated: Apollo Server v5 is deprecated and will be end-of-life on June 10, 2027. See https://www.apollographql.com/docs/apollo-server/previous-versions for details.
     peerDependencies:
       graphql: ^16.11.0
 
@@ -4156,8 +4157,8 @@ packages:
     resolution: {integrity: sha512-TtpcNJ3XAzx3Gq8sWRzJaVajRs0uVxA2YAkdb1jm2YkPz4G6egUFAyA3n5vtEIZefPk5Wa4UXbKuS5fKkJWdgA==}
     engines: {node: '>=10'}
 
-  eslint-config-prettier@10.1.9:
-    resolution: {integrity: sha512-JnOR0K4u67CWOiSS3vaduGlLUWS32lGiyglMIV6AyvK9DBRpS+QhR2ESKaUe2eWGRsdVmrxy77yaOk2hzDa4Bg==}
+  eslint-config-prettier@10.2.0:
+    resolution: {integrity: sha512-cHIX3FC55lfB6ZTW6Gim/z4/y5kXu+GMGvlU8TJ6QzZFMs3M4SPiUvTx1jp8F7lE/hPv0pXAB3J7AcBo/DINvA==}
     hasBin: true
     peerDependencies:
       eslint: '>=7.0.0'
@@ -4498,6 +4499,12 @@ packages:
 
   graphql-tag@2.12.7:
     resolution: {integrity: sha512-xnE/NFzy+0eIesvAsREJZ284zTl/wYuBAvpsFSDhRGRdRHdnE90M21Q3xAWyYInb0J756c6x0pIQ62+vtvOs1Q==}
+    engines: {node: '>=10'}
+    peerDependencies:
+      graphql: ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
+
+  graphql-tag@2.13.0:
+    resolution: {integrity: sha512-8M0RhYj4TYS3K5e1TfplDa5x4MEHf0/RbXYfG/Y9ltWtaMr6OxFaaAZoEV8sdUadaQMkV9ACEmmLSnxTA8DAPw==}
     engines: {node: '>=10'}
     peerDependencies:
       graphql: ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
@@ -9547,7 +9554,7 @@ snapshots:
       fs-extra: 11.4.1
       graphql: 16.15.0
       graphql-scalars: 1.26.0(graphql@16.15.0)
-      graphql-tag: 2.12.7(graphql@16.15.0)
+      graphql-tag: 2.13.0(graphql@16.15.0)
       graphql-upload: 17.1.0(@types/express@5.0.6)(graphql@16.15.0)
       http-proxy-middleware: 3.0.11(supports-color@7.2.0)
       i18next: 26.7.2(typescript@5.9.3)
@@ -9736,7 +9743,7 @@ snapshots:
       '@vendure/common': 3.8.0
       faker: 4.1.0
       graphql: 16.15.0
-      graphql-tag: 2.12.7(graphql@16.15.0)
+      graphql-tag: 2.13.0(graphql@16.15.0)
       mime-types: 3.0.2
       sql.js: 1.14.2
 
@@ -10476,7 +10483,7 @@ snapshots:
 
   escape-string-regexp@4.0.0: {}
 
-  eslint-config-prettier@10.1.9(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0)):
+  eslint-config-prettier@10.2.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0)):
     dependencies:
       eslint: 9.39.5(jiti@2.7.0)(supports-color@7.2.0)
 
@@ -10871,6 +10878,11 @@ snapshots:
       tslib: 2.9.1
 
   graphql-tag@2.12.7(graphql@16.15.0):
+    dependencies:
+      graphql: 16.15.0
+      tslib: 2.9.1
+
+  graphql-tag@2.13.0(graphql@16.15.0):
     dependencies:
       graphql: 16.15.0
       tslib: 2.9.1
