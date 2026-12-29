@@ -106,7 +106,7 @@ jobs:
       id-token: write
     services:
       postgres:
-        image: postgres:15
+        image: postgres:15@sha256:5d4ebd8c2a83b1322d09de54bbc5cf9aa452dad0437209204f6410603599b538
         env:
           POSTGRES_PASSWORD: postgres
           POSTGRES_DB: change_history_e2e
